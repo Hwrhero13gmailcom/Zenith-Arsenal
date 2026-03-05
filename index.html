@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Hub — Arsenal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AA50;
+  --gold2: #e8c96a;
+  --gold-a: rgba(212,170,80,0.15);
+  --gold-b: rgba(212,170,80,0.06);
+  --bg: #060608;
+  --bg1: #0a0a0f;
+  --bg2: #0f0f18;
+  --bg3: #13131e;
+  --line: rgba(255,255,255,0.06);
+  --line-g: rgba(212,170,80,0.12);
+  --text: #f0edf8;
+  --text2: #9894a8;
+  --text3: #5a5670;
+  --red: #e05252;
+  --red-a: rgba(224,82,82,0.12);
+  --green: #52c97e;
+  --green-a: rgba(82,201,126,0.12);
+  --blue: #7a9ff5;
+  --blue-a: rgba(122,159,245,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:9998}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;animation:pg-in .35s ease}
+.page.active{display:block}
+@keyframes pg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* NAV — two rows */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;flex-direction:column;
+  background:rgba(6,6,8,0.92);
+  backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 40px rgba(0,0,0,.5)}
+.nav-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:52px;border-bottom:1px solid var(--line);
+}
+.nav-bottom{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 48px;height:40px;gap:2px;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-mark{
+  width:26px;height:26px;
+  background:linear-gradient(135deg,var(--gold),rgba(212,170,80,.5));
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--bg);
+}
+.logo-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.nav-tab{
+  padding:5px 18px;border-radius:5px;cursor:pointer;
+  font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);transition:all .2s;border:none;background:transparent;font-family:'Outfit',sans-serif;
+  position:relative;
+}
+.nav-tab:hover{color:var(--text2)}
+.nav-tab.active{color:var(--text);background:var(--bg3)}
+.nav-tab.active::after{
+  content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:20px;height:2px;border-radius:2px;background:var(--gold);
+}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-discord{
+  display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:6px;
+  background:#5865F2;color:#fff;font-size:11px;font-weight:600;letter-spacing:.5px;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;
+}
+.nav-discord:hover{background:#6d79f4;transform:translateY(-1px)}
+.nav-status{
+  display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:6px;
+  border:1px solid var(--line-g);font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:1px;
+  color:var(--gold);transition:all .4s ease;min-width:110px;justify-content:flex-start;
+}
+.status-dot{width:5px;height:5px;border-radius:50%;background:var(--green);transition:background .4s ease;flex-shrink:0}
+#status-text{transition:opacity .3s ease}
+
+/* BTN */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.5px;
+  cursor:pointer;transition:all .25s;text-decoration:none;border:none;
+}
+.btn-gold{background:var(--gold);color:var(--bg)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,170,80,.28)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.18);color:var(--text);transform:translateY(-2px)}
+.btn-discord{background:#5865F2;color:#fff}
+.btn-discord:hover{background:#6d79f4;transform:translateY(-2px);box-shadow:0 8px 28px rgba(88,101,242,.35)}
+.btn-lg{padding:15px 36px;font-size:14px}
+.btn-full{width:100%;justify-content:center}
+
+/* SECTION */
+.sec{padding:100px 48px;max-width:1200px;margin:0 auto}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;
+  font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;
+}
+.sec-label::before{content:'//'}
+.sec-h{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4vw,52px);letter-spacing:-.5px;line-height:1;margin-bottom:16px}
+.sec-sub{font-size:14px;color:var(--text2);line-height:1.7;font-weight:300;max-width:480px;margin-bottom:56px}
+
+/* HERO */
+.hero{
+  padding:160px 48px 100px;max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;
+}
+.hero-eyebrow-dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.hero-h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(52px,6vw,80px);line-height:.95;letter-spacing:-1px;margin-bottom:24px;
+}
+.hero-h1 em{font-style:normal;color:var(--gold)}
+.hero-p{font-size:15px;line-height:1.75;color:var(--text2);font-weight:300;max-width:440px;margin-bottom:40px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.hs{display:flex;flex-direction:column;gap:2px}
+.hs-n{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--gold)}
+.hs-l{font-size:11px;color:var(--text3);font-weight:400;letter-spacing:.5px}
+
+/* UI SCREENSHOT */
+.hero-right{display:flex;justify-content:flex-end;align-items:center}
+.ui-screenshot-wrap{
+  position:relative;
+  animation:float-card 6s ease-in-out infinite;
+}
+@keyframes float-card{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ui-screenshot-wrap::after{
+  content:'';position:absolute;
+  bottom:-40px;left:10%;right:10%;height:60px;
+  background:radial-gradient(ellipse,rgba(212,170,80,.16),transparent 70%);
+  filter:blur(14px);z-index:-1;pointer-events:none;
+}
+.ui-screenshot{
+  display:block;width:420px;max-width:100%;border-radius:12px;
+  border:1px solid rgba(212,170,80,.18);
+  box-shadow:0 32px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03),0 0 60px rgba(212,170,80,.07);
+}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;background:var(--bg1)}
+.ticker{display:flex;gap:48px;white-space:nowrap;animation:tick 22s linear infinite}
+.ticker-item{display:flex;align-items:center;gap:10px;font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--text3);text-transform:uppercase}
+.ticker-item::before{content:'◆';color:var(--gold);font-size:7px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* FEATURES GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.feat-card{
+  background:var(--bg1);padding:32px 28px;
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;transition:background .3s;cursor:default;
+}
+.feat-card:hover{background:var(--bg2)}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.feat-card:hover::before{opacity:1}
+.feat-num{font-family:'Syne Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:4px}
+.feat-name{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.3px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6;font-weight:300}
+.feat-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{padding:3px 9px;border-radius:100px;font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:.5px}
+.pill-g{background:var(--gold-a);border:1px solid var(--line-g);color:var(--gold)}
+.pill-r{background:var(--red-a);border:1px solid rgba(224,82,82,.25);color:var(--red)}
+.pill-b{background:var(--blue-a);border:1px solid rgba(122,159,245,.25);color:var(--blue)}
+.pill-gr{background:var(--green-a);border:1px solid rgba(82,201,126,.25);color:var(--green)}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.product-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+  padding:36px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;
+}
+.product-card:hover{border-color:var(--line-g);transform:translateY(-4px)}
+.product-card.featured{border-color:rgba(212,170,80,.3)}
+.product-glow{position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(212,170,80,.08),transparent 70%);pointer-events:none}
+.product-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;margin-bottom:20px;font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.badge-available{background:var(--green-a);border:1px solid rgba(82,201,126,.3);color:var(--green)}
+.badge-available::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s ease infinite}
+.badge-soon{background:var(--bg3);border:1px solid var(--line);color:var(--text3)}
+.product-name{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.5px;margin-bottom:6px}
+.product-game{font-family:'Syne Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.product-desc{font-size:13px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:28px}
+.product-features{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.pf-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text2)}
+.pf-item::before{content:'›';color:var(--gold);font-size:14px;font-weight:700}
+.product-footer{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line)}
+.product-price{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--gold)}
+.product-price span{font-size:12px;font-weight:400;color:var(--text3);margin-left:4px;font-family:'Outfit',sans-serif}
+
+/* PURCHASE */
+.purchase-hero{padding:140px 48px 60px;text-align:center;max-width:700px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto 80px;padding:0 48px}
+.step-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:32px 24px;text-align:center;position:relative}
+.step-num{width:40px;height:40px;border-radius:10px;background:var(--gold-a);border:1px solid var(--line-g);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--gold);margin:0 auto 20px}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:10px}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.6;font-weight:300}
+.step-arrow{position:absolute;top:38px;right:-14px;color:var(--gold);font-size:20px;z-index:2}
+.purchase-card-wrap{max-width:600px;margin:0 auto 80px;padding:0 48px}
+.purchase-card{background:var(--bg2);border:1px solid rgba(212,170,80,.25);border-radius:16px;overflow:hidden;box-shadow:0 0 60px rgba(212,170,80,.05)}
+.purchase-card-top{padding:40px;background:linear-gradient(135deg,var(--bg3),var(--bg2));border-bottom:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+.purchase-card-top::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(212,170,80,.1),transparent 70%);pointer-events:none}
+.pc-icon{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,rgba(212,170,80,.25),rgba(212,170,80,.08));border:1px solid rgba(212,170,80,.3);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px}
+.pc-title{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;margin-bottom:6px}
+.pc-sub{font-family:'Syne Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.pc-feats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:24px}
+.purchase-card-body{padding:36px 40px}
+.pc-notice{background:var(--bg3);border:1px solid var(--line-g);border-radius:10px;padding:20px;margin-bottom:28px;display:flex;gap:14px;align-items:flex-start}
+.pc-notice-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.pc-notice-text p{font-size:13px;color:var(--text2);line-height:1.6;font-weight:300}
+.pc-notice-text strong{color:var(--text);font-weight:500}
+.pc-steps{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.pc-step{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--bg3);border-radius:8px;border:1px solid var(--line)}
+.pc-step-n{width:28px;height:28px;border-radius:7px;background:var(--gold-a);border:1px solid var(--line-g);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--gold);flex-shrink:0;margin-top:1px}
+.pc-step-text{font-size:13px;color:var(--text2);font-weight:300;line-height:1.6}
+.pc-step-text strong{color:var(--text);font-weight:500}
+.pc-btn-row{display:flex;flex-direction:column;gap:12px}
+.pc-disc-link{text-align:center;font-family:'Syne Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:1px;margin-top:4px;cursor:pointer;transition:color .2s}
+.pc-disc-link:hover{color:var(--gold)}
+.disc-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:100px;background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.3);font-size:11px;color:#818cf8;font-family:'Syne Mono',monospace;letter-spacing:1px}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:12px;border:1px solid var(--line);overflow:hidden;max-width:760px}
+.faq-item{background:var(--bg1)}
+.faq-q{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:20px;transition:background .2s}
+.faq-q:hover{background:var(--bg2)}
+.faq-q-text{font-family:'Syne',sans-serif;font-weight:600;font-size:15px}
+.faq-icon{color:var(--gold);font-size:20px;transition:transform .3s;flex-shrink:0;line-height:1}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a-inner{padding:16px 28px 22px;font-size:13px;color:var(--text2);line-height:1.7;font-weight:300;border-top:1px solid var(--line)}
+
+/* SUPPORTERS PAGE */
+.supporters-hero{padding:140px 48px 60px;max-width:1200px;margin:0 auto}
+.supporters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto;padding:0 48px 100px}
+.supporter-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:16px;
+  padding:28px;display:flex;flex-direction:column;gap:0;
+  transition:border-color .3s,transform .3s;position:relative;overflow:hidden;
+}
+.supporter-card:hover{border-color:var(--line-g);transform:translateY(-4px)}
+.supporter-card.top{border-color:rgba(212,170,80,.35)}
+.supporter-card-glow{
+  position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+  background:radial-gradient(circle,rgba(212,170,80,.09),transparent 70%);pointer-events:none;
+}
+.supporter-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.supporter-avatar-wrap{position:relative;flex-shrink:0}
+.supporter-avatar{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid rgba(212,170,80,.3);
+  background:var(--bg3);object-fit:cover;
+  display:block;
+}
+.supporter-avatar-fallback{
+  width:60px;height:60px;border-radius:50%;
+  border:2px solid rgba(212,170,80,.3);
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--gold);
+  flex-shrink:0;
+}
+.supporter-badge-icon{
+  position:absolute;bottom:-2px;right:-2px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--bg2);border:2px solid var(--bg2);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+}
+.supporter-info{flex:1;min-width:0}
+.supporter-name{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.supporter-id{font-family:'Syne Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.5px;margin-top:2px}
+.supporter-divider{height:1px;background:var(--line);margin-bottom:16px}
+.supporter-meta{display:flex;flex-direction:column;gap:8px}
+.supporter-meta-row{display:flex;align-items:center;justify-content:space-between}
+.supporter-meta-label{font-size:11px;color:var(--text3);font-family:'Syne Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.supporter-meta-val{font-size:12px;color:var(--text2);font-weight:500}
+.supporter-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:100px;margin-top:16px;
+  font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.tag-supporter{background:var(--gold-a);border:1px solid var(--line-g);color:var(--gold)}
+.tag-top{background:linear-gradient(90deg,rgba(212,170,80,.2),rgba(232,201,106,.1));border:1px solid rgba(212,170,80,.4);color:var(--gold2)}
+
+/* CHANGELOG PAGE */
+.changelog-list{max-width:760px;display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.cl-item{background:var(--bg1);padding:28px 32px;position:relative;border-left:3px solid transparent;transition:background .2s}
+.cl-item:hover{background:var(--bg2)}
+.cl-item.latest{border-left-color:var(--gold)}
+.cl-version{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.3px;margin-bottom:4px}
+.cl-date{font-family:'Syne Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.cl-changes{display:flex;flex-direction:column;gap:7px}
+.cl-change{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);font-weight:300}
+.cl-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.cl-dot-add{background:var(--green)}
+.cl-dot-fix{background:var(--blue)}
+.cl-dot-change{background:var(--gold)}
+.cl-badge{
+  position:absolute;top:28px;right:28px;
+  padding:3px 10px;border-radius:100px;
+  font-family:'Syne Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.cl-badge-latest{background:var(--gold-a);border:1px solid var(--line-g);color:var(--gold)}
+.cl-badge-stable{background:var(--green-a);border:1px solid rgba(82,201,126,.25);color:var(--green)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.footer-mid{font-family:'Syne Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px}
+.footer-links{display:flex;gap:24px;list-style:none}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s;cursor:pointer}
+.footer-links a:hover{color:var(--gold)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--bg3);border:1px solid var(--line-g);border-radius:8px;
+  padding:11px 22px;font-family:'Syne Mono',monospace;font-size:11px;color:var(--gold);
+  letter-spacing:1px;z-index:9997;transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast::before{content:'✓'}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:none}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-top{padding:0 20px}
+  .nav-bottom{padding:0 12px;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .nav-bottom::-webkit-scrollbar{display:none}
+  .nav-tab{padding:5px 12px;font-size:10px;white-space:nowrap}
+  .hero{grid-template-columns:1fr;padding:120px 24px 60px;gap:48px}
+  .hero-right{justify-content:flex-start}
+  .ui-screenshot{width:100%;max-width:420px}
+  .sec{padding:72px 24px}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .products-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr;padding:0 24px}
+  .step-arrow{display:none}
+  .purchase-card-wrap{padding:0 24px}
+  .purchase-hero{padding:120px 24px 40px}
+  .supporters-hero{padding:120px 24px 40px}
+  .supporters-grid{padding:0 24px 60px}
+  footer{flex-direction:column;text-align:center;padding:32px 24px}
+}
+@media(max-width:600px){
+  .feat-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-top">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-mark">Z</div>
+      <span class="logo-name">Zenith Hub</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status" id="nav-status">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">— online</span>
+      </div>
+      <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="nav-discord">
+        <svg width="13" height="10" viewBox="0 0 24 18" fill="currentColor"><path d="M20.317 1.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 00-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 00-5.487 0 12.36 12.36 0 00-.617-1.23.077.077 0 00-.079-.036 19.496 19.496 0 00-4.885 1.49.07.07 0 00-.032.027C.533 6.093-.32 10.555.099 14.961a.08.08 0 00.031.055 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.026c.462-.63.874-1.295 1.226-1.994a.077.077 0 00-.041-.104 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.127c.126-.094.252-.192.372-.292a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.1.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.105c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+        Discord
+      </a>
+    </div>
+  </div>
+  <div class="nav-bottom">
+    <button class="nav-tab active" data-page="home"       onclick="showPage('home')">Home</button>
+    <button class="nav-tab"        data-page="scripts"    onclick="showPage('scripts')">Scripts</button>
+    <button class="nav-tab"        data-page="purchase"   onclick="showPage('purchase')">Purchase</button>
+    <button class="nav-tab"        data-page="changelog"  onclick="showPage('changelog')">Changelog</button>
+    <button class="nav-tab"        data-page="supporters" onclick="showPage('supporters')">Supporters</button>
+    <button class="nav-tab"        data-page="faq"        onclick="showPage('faq')">FAQ</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <section>
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>Arsenal Script — Whitelisted</div>
+        <h1 class="hero-h1">The Last<br>Script You'll<br><em>Ever Need.</em></h1>
+        <p class="hero-p">Zenith Hub is a feature-rich, whitelisted script for Roblox Arsenal. Built for players who want the edge — hitbox expansion, full automation, and a clean UI.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold btn-lg" onclick="showPage('purchase')">Get Access →</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('scripts')">View Features</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><span class="hs-n">12+</span><span class="hs-l">Features</span></div>
+          <div class="hs"><span class="hs-n">7</span><span class="hs-l">Tabs</span></div>
+          <div class="hs"><span class="hs-n">v1.0</span><span class="hs-l">Version</span></div>
+          <div class="hs"><span class="hs-n" id="online-count">—</span><span class="hs-l">Online</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="ui-screenshot-wrap">
+          <img class="ui-screenshot" src="ui-screenshot.png" alt="Zenith Hub UI"
+               onerror="this.parentElement.innerHTML=uiPlaceholder()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Hitbox Expander</span><span class="ticker-item">Auto Farm</span><span class="ticker-item">Rapid Fire</span><span class="ticker-item">Instant Reload</span><span class="ticker-item">Zero Recoil</span><span class="ticker-item">Laser Accurate</span><span class="ticker-item">Player ESP</span><span class="ticker-item">Fly Mode</span><span class="ticker-item">Spinbot</span><span class="ticker-item">Chroma Arms</span><span class="ticker-item">FPS Boost</span><span class="ticker-item">Server Hop</span><span class="ticker-item">Noclip</span><span class="ticker-item">Wallhack</span>
+      <span class="ticker-item">Hitbox Expander</span><span class="ticker-item">Auto Farm</span><span class="ticker-item">Rapid Fire</span><span class="ticker-item">Instant Reload</span><span class="ticker-item">Zero Recoil</span><span class="ticker-item">Laser Accurate</span><span class="ticker-item">Player ESP</span><span class="ticker-item">Fly Mode</span><span class="ticker-item">Spinbot</span><span class="ticker-item">Chroma Arms</span><span class="ticker-item">FPS Boost</span><span class="ticker-item">Server Hop</span><span class="ticker-item">Noclip</span><span class="ticker-item">Wallhack</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="reveal">
+      <div class="sec-label">Features</div>
+      <h2 class="sec-h">Everything You Need</h2>
+      <p class="sec-sub">Every feature purpose-built for Arsenal. No bloat — just the tools that matter.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card"><div class="feat-num">01</div><div class="feat-name">Hitbox Expander</div><div class="feat-desc">Expand enemy hitboxes with full control over size, transparency, and team filtering modes.</div><div class="feat-pills"><span class="pill pill-g">Size 1–25</span><span class="pill pill-g">Team Check</span><span class="pill pill-r">No Collision</span></div></div>
+      <div class="feat-card"><div class="feat-num">02</div><div class="feat-name">Gun Mods</div><div class="feat-desc">Force auto-fire, rapid fire, instant reload, zero recoil, and laser accuracy on any weapon.</div><div class="feat-pills"><span class="pill pill-r">Rapid Fire</span><span class="pill pill-g">Inf Ammo</span><span class="pill pill-g">Force Auto</span></div></div>
+      <div class="feat-card"><div class="feat-num">03</div><div class="feat-name">Auto Farm</div><div class="feat-desc">Target the closest enemy, teleport in, camera-lock, and fire continuously to rack kills hands-free.</div><div class="feat-pills"><span class="pill pill-r">Auto Target</span><span class="pill pill-r">Auto Fire</span></div></div>
+      <div class="feat-card"><div class="feat-num">04</div><div class="feat-name">Movement</div><div class="feat-desc">Fly with custom speed, speed boost, infinite jump, custom jump power, noclip, and spinbot.</div><div class="feat-pills"><span class="pill pill-b">Fly</span><span class="pill pill-b">Speed</span><span class="pill pill-b">Inf Jump</span><span class="pill pill-b">Spinbot</span></div></div>
+      <div class="feat-card"><div class="feat-num">05</div><div class="feat-name">Visuals & ESP</div><div class="feat-desc">Full player ESP with boxes, tracers, names, team colors, plus world ESP for ammo and HP pickups.</div><div class="feat-pills"><span class="pill pill-g">Boxes</span><span class="pill pill-g">Tracers</span><span class="pill pill-g">World ESP</span><span class="pill pill-g">Wallhack</span></div></div>
+      <div class="feat-card"><div class="feat-num">06</div><div class="feat-name">Skins & Performance</div><div class="feat-desc">Custom arm/gun skins, chroma shift, FPS boost, anti-lag, fullbright, and server hopping.</div><div class="feat-pills"><span class="pill pill-gr">Chroma</span><span class="pill pill-gr">FPS Boost</span><span class="pill pill-gr">Server Hop</span></div></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:0 48px 100px;max-width:600px;margin:0 auto">
+    <div class="reveal">
+      <div class="sec-label" style="justify-content:center">Get Started</div>
+      <h2 class="sec-h" style="margin-bottom:16px">Ready to play<br>on a different level?</h2>
+      <p style="font-size:14px;color:var(--text2);line-height:1.7;font-weight:300;margin-bottom:36px">Join the Discord and open a ticket to purchase whitelist access for Arsenal.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold btn-lg" onclick="showPage('purchase')">Purchase Access →</button>
+        <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="btn btn-discord btn-lg">Join Discord</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<div class="page" id="page-scripts">
+  <div class="sec" style="padding-top:120px">
+    <div class="reveal">
+      <div class="sec-label">Products</div>
+      <h2 class="sec-h">Our Scripts</h2>
+      <p class="sec-sub">Whitelist-protected scripts built for specific Roblox titles. More coming soon.</p>
+    </div>
+    <div class="products-grid reveal">
+      <div class="product-card featured">
+        <div class="product-glow"></div>
+        <span class="product-badge badge-available">Available Now</span>
+        <div class="product-name">Arsenal</div>
+        <div class="product-game">// Roblox Arsenal</div>
+        <p class="product-desc">The flagship Zenith Hub script. Built ground-up for Arsenal with a full feature suite covering combat, movement, visuals, skins, and performance.</p>
+        <div class="product-features">
+          <div class="pf-item">Hitbox Expander with team check and no-collision</div>
+          <div class="pf-item">Auto Farm with closest-enemy targeting</div>
+          <div class="pf-item">Rapid fire, instant reload, zero recoil, laser accurate</div>
+          <div class="pf-item">Fly, speed boost, infinite jump, spinbot, noclip</div>
+          <div class="pf-item">Player ESP + world ESP for ammo &amp; HP pickups</div>
+          <div class="pf-item">Custom arm &amp; gun skins with chroma shift</div>
+          <div class="pf-item">Config save/load via Fluent UI</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">Paid <span>— Discord ticket</span></div></div>
+          <button class="btn btn-gold" onclick="showPage('purchase')">Get Access →</button>
+        </div>
+      </div>
+      <div class="product-card" style="opacity:.55">
+        <span class="product-badge badge-soon">Coming Soon</span>
+        <div class="product-name">Blade Ball</div>
+        <div class="product-game">// Roblox Blade Ball</div>
+        <p class="product-desc">A dedicated Zenith Hub script for Blade Ball is in development. Join the Discord to be notified on release.</p>
+        <div class="product-features">
+          <div class="pf-item">Auto deflect &amp; auto roll</div>
+          <div class="pf-item">Target prediction ESP</div>
+          <div class="pf-item">More features TBA</div>
+        </div>
+        <div class="product-footer">
+          <div><div class="product-price">TBA</div></div>
+          <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="btn btn-ghost">Get Notified</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:80px" class="reveal">
+      <div class="sec-label">Full Breakdown</div>
+      <h2 class="sec-h" style="margin-bottom:40px">Feature List</h2>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="feat-num">Main Tab</div><div class="feat-name">Hitbox &amp; Farm</div><div class="feat-desc">Hitbox Expander · Size slider · Transparency · Team Check (FFA/Team/All) · No Collision · Auto Farm</div></div>
+        <div class="feat-card"><div class="feat-num">Gun Tab</div><div class="feat-name">Weapon Mods</div><div class="feat-desc">Ammo Override · Ammo Patch · Instant Reload · Rapid Fire · Force Auto · Laser Accurate · Zero Recoil</div></div>
+        <div class="feat-card"><div class="feat-num">Player Tab</div><div class="feat-name">Movement &amp; Misc</div><div class="feat-desc">Fly + Speed slider · Speedboost · Infinite Jump · Custom Jump Power · Spinbot · Noclip · Wallhack · FOV · Game Speed</div></div>
+        <div class="feat-card"><div class="feat-num">Skins Tab</div><div class="feat-name">Arm &amp; Gun Skins</div><div class="feat-desc">Arm Skin with material picker · Arm Color · Gun Skin with material picker · Gun Color · Chroma Shift · Pulse Chroma</div></div>
+        <div class="feat-card"><div class="feat-num">Visuals Tab</div><div class="feat-name">ESP &amp; Overlays</div><div class="feat-desc">Player ESP (Boxes / Tracers / Names / Team Colors / Teammates) · Ammo World ESP · HP World ESP</div></div>
+        <div class="feat-card"><div class="feat-num">Misc Tab</div><div class="feat-name">Performance &amp; Server</div><div class="feat-desc">Anti Lag · FPS Boost · Fullbright · Server Hop · Rejoin · Config Save/Load</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PURCHASE ═══════════ -->
+<div class="page" id="page-purchase">
+  <div class="purchase-hero reveal">
+    <div class="sec-label" style="justify-content:center">Purchase</div>
+    <h2 class="sec-h" style="margin-bottom:16px">Get Whitelisted</h2>
+    <p style="font-size:15px;color:var(--text2);line-height:1.7;font-weight:300">Access is managed through our Discord. Follow the steps below to get your Roblox account whitelisted.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Join the Discord</div>
+      <div class="step-desc">Go to <span class="disc-pill">discord.gg/b8WFc7ZNje</span> and join our server.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Open a Ticket</div>
+      <div class="step-desc">Head to #tickets and open a purchase ticket. Staff will assist you promptly.</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Get Whitelisted</div>
+      <div class="step-desc">After payment, your Roblox User ID gets added and the script activates immediately.</div>
+    </div>
+  </div>
+  <div class="purchase-card-wrap reveal">
+    <div class="purchase-card">
+      <div class="purchase-card-top">
+        <div class="pc-icon">⚔</div>
+        <div class="pc-title">Zenith Hub — Arsenal</div>
+        <div class="pc-sub">Whitelist Access</div>
+        <div class="pc-feats">
+          <span class="pill pill-g">Hitbox</span><span class="pill pill-g">Auto Farm</span><span class="pill pill-r">Rapid Fire</span><span class="pill pill-b">ESP</span><span class="pill pill-gr">Skins</span><span class="pill pill-g">FPS Boost</span><span class="pill pill-b">Fly</span><span class="pill pill-r">Spinbot</span>
+        </div>
+      </div>
+      <div class="purchase-card-body">
+        <div class="pc-notice">
+          <div class="pc-notice-icon">ℹ</div>
+          <div class="pc-notice-text"><p><strong>Whitelist-only access.</strong> Your Roblox User ID is added to a private list. The script checks your ID every execution — if you're not listed, access is denied automatically.</p></div>
+        </div>
+        <div class="pc-steps">
+          <div class="pc-step"><div class="pc-step-n">1</div><div class="pc-step-text"><strong>Join the Discord</strong> — discord.gg/b8WFc7ZNje</div></div>
+          <div class="pc-step"><div class="pc-step-n">2</div><div class="pc-step-text"><strong>Open a purchase ticket</strong> in the #tickets channel and let staff know you want Arsenal access</div></div>
+          <div class="pc-step"><div class="pc-step-n">3</div><div class="pc-step-text"><strong>Share your Roblox User ID</strong> and complete payment — your ID will be whitelisted within minutes</div></div>
+        </div>
+        <div class="pc-btn-row">
+          <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="btn btn-discord btn-full btn-lg">
+            <svg width="18" height="13" viewBox="0 0 24 18" fill="currentColor"><path d="M20.317 1.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 00-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 00-5.487 0 12.36 12.36 0 00-.617-1.23.077.077 0 00-.079-.036 19.496 19.496 0 00-4.885 1.49.07.07 0 00-.032.027C.533 6.093-.32 10.555.099 14.961a.08.08 0 00.031.055 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.026c.462-.63.874-1.295 1.226-1.994a.077.077 0 00-.041-.104 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.127c.126-.094.252-.192.372-.292a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.1.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.105c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+            Join Discord &amp; Open a Ticket
+          </a>
+          <div class="pc-disc-link" onclick="copyDiscord()">discord.gg/b8WFc7ZNje — click to copy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CHANGELOG ═══════════ -->
+<div class="page" id="page-changelog">
+  <div class="sec" style="padding-top:120px">
+    <div class="reveal">
+      <div class="sec-label">Updates</div>
+      <h2 class="sec-h">Changelog</h2>
+      <p class="sec-sub">Every update to Zenith Hub is logged here. Whitelisted users receive all updates automatically.</p>
+    </div>
+    <div class="changelog-list reveal">
+      <div class="cl-item latest">
+        <span class="cl-badge cl-badge-latest">Latest</span>
+        <div class="cl-version">v1.0</div>
+        <div class="cl-date">March 2025 — Initial Release</div>
+        <div class="cl-changes">
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Initial release of Zenith Hub for Roblox Arsenal</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Hitbox Expander with team check, size &amp; transparency sliders</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Auto Farm with closest-enemy targeting and auto-fire</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Full gun mod suite: rapid fire, instant reload, zero recoil, laser accurate, force auto</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Movement: fly, speedboost, infinite jump, custom jump power, noclip, spinbot</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Player ESP + world ESP for ammo and HP items</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Arm &amp; gun skin customization with chroma shift modes</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>FPS boost, anti-lag, fullbright, server hop, and rejoin</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Whitelist system with access denied screen and Discord copy-to-clipboard</div>
+          <div class="cl-change"><div class="cl-dot cl-dot-add"></div>Config save/load system via Fluent UI SaveManager</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;text-align:left" class="reveal">
+      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:28px 32px;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px">Stay up to date</div>
+          <div style="font-size:13px;color:var(--text2);font-weight:300">Update announcements are posted in the Discord server as they happen.</div>
+        </div>
+        <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="btn btn-discord">Join Discord</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SUPPORTERS ═══════════ -->
+<div class="page" id="page-supporters">
+  <div class="supporters-hero">
+    <div class="reveal">
+      <div class="sec-label">Community</div>
+      <h2 class="sec-h">Supporters</h2>
+      <p class="sec-sub" style="margin-bottom:0">These are the people who have supported Zenith Hub. Thank you for making this possible.</p>
+    </div>
+  </div>
+
+  <div class="supporters-grid" id="supporters-grid">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<div class="page" id="page-faq">
+  <div class="sec" style="padding-top:120px">
+    <div class="reveal">
+      <div class="sec-label">FAQ</div>
+      <h2 class="sec-h">Frequently Asked<br>Questions</h2>
+      <p class="sec-sub">Can't find an answer? Join the Discord and ask in #support.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What is Zenith Hub?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Zenith Hub is a whitelisted Roblox exploit script for Arsenal. It features hitbox expanding, auto farm, gun mods, player/world ESP, movement hacks, custom skins, and FPS tools — wrapped in a clean Fluent UI.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How do I purchase access?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Join our Discord at discord.gg/b8WFc7ZNje and open a ticket in the #tickets channel. A staff member will walk you through payment and whitelist your Roblox User ID.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What executor do I need?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Zenith Hub works with most popular executors including Xeno, Solara, Wave, and Seliware. Your executor must support HTTP requests (HttpGet) for the UI library to load.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What games are supported?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Currently Zenith Hub supports Roblox Arsenal. Additional game scripts are in development — join the Discord to get notified when new titles are added.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">How does the whitelist work?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">When you execute the script, it checks your Roblox User ID against a private whitelist. If listed, it loads normally. If not, an access denied screen appears and the Discord link is copied to your clipboard automatically.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Will I get updates automatically?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. The script loads remotely, so all future updates are automatic — you always run the latest version without re-purchasing. Update announcements are posted in Discord.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Is it safe to use?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">As with any exploit, use at your own risk. Roblox can detect and ban accounts for script usage. We recommend using an alternate account to protect your main.</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:64px" class="reveal">
+      <p style="font-size:14px;color:var(--text2);margin-bottom:20px;font-weight:300">Still have questions?</p>
+      <a href="https://discord.gg/b8WFc7ZNje" target="_blank" class="btn btn-discord btn-lg">Ask on Discord</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Zenith Hub</div>
+  <span class="footer-mid">zenith hub · arsenal · v1.0</span>
+  <ul class="footer-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('scripts')">Scripts</a></li>
+    <li><a onclick="showPage('purchase')">Purchase</a></li>
+    <li><a onclick="showPage('changelog')">Changelog</a></li>
+    <li><a onclick="showPage('supporters')">Supporters</a></li>
+    <li><a onclick="showPage('faq')">FAQ</a></li>
+    <li><a href="https://discord.gg/b8WFc7ZNje" target="_blank">Discord</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── PAGE SWITCHING ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.page === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  setTimeout(triggerReveals, 50);
+}
+
+// ── STICKY NAV SHADOW ON SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+function triggerReveals() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el));
+}
+triggerReveals();
+
+// ── FAQ ──
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── COPY DISCORD ──
+function copyDiscord() {
+  navigator.clipboard.writeText('https://discord.gg/b8WFc7ZNje').catch(() => {});
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ── ONLINE COUNT — random interval changes ──
+let currentCount = Math.floor(Math.random() * 35) + 12;
+document.getElementById('online-count').textContent = currentCount;
+
+function updateOnlineCount() {
+  const delta = Math.floor(Math.random() * 5) - 2;
+  currentCount = Math.max(8, Math.min(85, currentCount + delta));
+  const el = document.getElementById('online-count');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = currentCount;
+    el.style.transition = 'opacity .4s';
+    el.style.opacity = '1';
+  }, 300);
+  document.getElementById('status-text').textContent = currentCount + ' online';
+  setTimeout(updateOnlineCount, Math.floor(Math.random() * 12000) + 5000);
+}
+document.getElementById('status-text').textContent = currentCount + ' online';
+setTimeout(updateOnlineCount, Math.floor(Math.random() * 12000) + 5000);
+
+// ── STATUS DOT PULSE ──
+const statusDot = document.getElementById('status-dot');
+function pulseStatus() {
+  statusDot.style.transform = 'scale(1.8)';
+  statusDot.style.transition = 'transform .2s ease';
+  setTimeout(() => { statusDot.style.transform = 'scale(1)'; }, 200);
+  setTimeout(pulseStatus, Math.floor(Math.random() * 8000) + 4000);
+}
+pulseStatus();
+
+// ── UI IMAGE PLACEHOLDER (shown if image missing) ──
+function uiPlaceholder() {
+  return `<div style="
+    width:420px;max-width:100%;border-radius:12px;
+    border:1px dashed rgba(212,170,80,.3);
+    background:rgba(15,15,24,0.8);
+    padding:40px 32px;display:flex;flex-direction:column;align-items:center;
+    gap:16px;text-align:center;
+  ">
+    <div style="font-size:36px">🖼</div>
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#D4AA50">Add Your UI Screenshot</div>
+    <div style="font-size:12px;color:#9894a8;line-height:1.7;font-weight:300">
+      To show the real UI here:<br><br>
+      <strong style="color:#f0edf8">1.</strong> Take a screenshot of the script UI open in Roblox<br>
+      <strong style="color:#f0edf8">2.</strong> Save it as <code style="background:#13131e;padding:2px 6px;border-radius:4px;color:#D4AA50;font-family:'Syne Mono',monospace;font-size:11px">ui-screenshot.png</code><br>
+      <strong style="color:#f0edf8">3.</strong> Upload it to your GitHub repo in the <strong style="color:#f0edf8">same folder</strong> as <code style="background:#13131e;padding:2px 6px;border-radius:4px;color:#D4AA50;font-family:'Syne Mono',monospace;font-size:11px">index.html</code>
+    </div>
+  </div>`;
+}
+
+// ── RANDOM SUPPORTERS ──
+const FAKE_SUPPORTERS = [
+  { name: 'darkfire_', joined: 'Jan 2024', tier: 'supporter' },
+  { name: 'vxidz',     joined: 'Nov 2023', tier: 'supporter' },
+  { name: 'rlyxen',    joined: 'Feb 2024', tier: 'supporter' },
+  { name: 'kryptix',   joined: 'Dec 2023', tier: 'supporter' },
+  { name: 'n0tme_',    joined: 'Mar 2024', tier: 'supporter' },
+  { name: 'spectral',  joined: 'Oct 2023', tier: 'supporter' },
+  { name: 'frostx',    joined: 'Jan 2024', tier: 'supporter' },
+];
+
+// Palette for generated avatars
+const AV_COLORS = [
+  ['#2d1f5e','#7a5af8'],['#1a2f1a','#52c97e'],['#2a1515','#e05252'],
+  ['#1a1a2f','#7a9ff5'],['#2a1f10','#D4AA50'],['#1f2a2a','#4fd1c5'],
+  ['#2a1a2a','#d17af8'],
+];
+
+function makeAvatar(name, colorIdx) {
+  const [bg, fg] = AV_COLORS[colorIdx % AV_COLORS.length];
+  const letter = name.charAt(0).toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+    <rect width="60" height="60" rx="30" fill="${bg}"/>
+    <text x="30" y="38" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="22" fill="${fg}">${letter}</text>
+  </svg>`;
+  return 'data:image/svg+xml;base64,' + btoa(svg);
+}
+
+async function loadSupporters() {
+  const grid = document.getElementById('supporters-grid');
+
+  // Real supporter first
+  const realCard = document.createElement('div');
+  realCard.className = 'supporter-card top reveal';
+  realCard.innerHTML = `
+    <div class="supporter-card-glow"></div>
+    <div class="supporter-header">
+      <div class="supporter-avatar-wrap">
+        <img class="supporter-avatar" id="real-avatar"
+             src="https://cdn.discordapp.com/embed/avatars/0.png"
+             alt="Avatar">
+        <div class="supporter-badge-icon">★</div>
+      </div>
+      <div class="supporter-info">
+        <div class="supporter-name" id="real-name">Loading...</div>
+        <div class="supporter-id">ID: 1140412288713642154</div>
+      </div>
+    </div>
+    <div class="supporter-divider"></div>
+    <div class="supporter-meta">
+      <div class="supporter-meta-row">
+        <span class="supporter-meta-label">Account Since</span>
+        <span class="supporter-meta-val">August 13, 2023</span>
+      </div>
+      <div class="supporter-meta-row">
+        <span class="supporter-meta-label">Platform</span>
+        <span class="supporter-meta-val">Discord</span>
+      </div>
+    </div>
+    <span class="supporter-tag tag-top">★ Top Supporter</span>
+  `;
+  grid.appendChild(realCard);
+
+  // Try to fetch real username & avatar
+  try {
+    const r = await fetch('https://discord-lookup-api.vercel.app/v1/users/1140412288713642154');
+    if (r.ok) {
+      const d = await r.json();
+      const nameEl = document.getElementById('real-name');
+      if (nameEl) nameEl.textContent = d.global_name || d.username || 'Discord User';
+      const avEl = document.getElementById('real-avatar');
+      if (avEl && d.avatar) {
+        avEl.src = `https://cdn.discordapp.com/avatars/1140412288713642154/${d.avatar}.png?size=128`;
+      }
+    } else {
+      document.getElementById('real-name').textContent = 'Discord User';
+    }
+  } catch(e) {
+    document.getElementById('real-name').textContent = 'Discord User';
+  }
+
+  // Random supporters
+  FAKE_SUPPORTERS.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'supporter-card reveal';
+    const av = makeAvatar(s.name, i);
+    card.innerHTML = `
+      <div class="supporter-header">
+        <div class="supporter-avatar-wrap">
+          <img class="supporter-avatar" src="${av}" alt="${s.name}">
+          <div class="supporter-badge-icon">♦</div>
+        </div>
+        <div class="supporter-info">
+          <div class="supporter-name">${s.name}</div>
+          <div class="supporter-id">Supporter</div>
+        </div>
+      </div>
+      <div class="supporter-divider"></div>
+      <div class="supporter-meta">
+        <div class="supporter-meta-row">
+          <span class="supporter-meta-label">Joined</span>
+          <span class="supporter-meta-val">${s.joined}</span>
+        </div>
+        <div class="supporter-meta-row">
+          <span class="supporter-meta-label">Platform</span>
+          <span class="supporter-meta-val">Discord</span>
+        </div>
+      </div>
+      <span class="supporter-tag tag-supporter">Supporter</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  setTimeout(triggerReveals, 100);
+}
+
+loadSupporters();
+</script>
+</body>
+</html>
